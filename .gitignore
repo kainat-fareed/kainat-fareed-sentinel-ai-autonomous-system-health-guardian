@@ -1,0 +1,13 @@
+# Vector Database
+vector_db/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual Environment
+.venv/
+
+# Environment Variables
+.env
+

@@ -1,0 +1,48 @@
+[project]
+name = "sentinel_project"
+version = "0.1.0"
+description = "sentinel_project using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "chromadb>=1.1.1",
+    "crewai[tools]>=1.15.1,<2.0.0",
+    "langchain>=1.3.11",
+    "langchain-chroma>=1.0.0",
+    "langchain-community>=0.4.2",
+    "langchain-huggingface>=1.2.2",
+    "langchain-text-splitters>=1.1.2",
+    "langsmith>=0.9.7",
+    "python-dotenv>=1.2.2",
+    "sentence-transformers>=5.6.0",
+    "unstructured>=0.18.32",
+]
+
+[project.scripts]
+sentinel_project = "sentinel_project.main:run"
+run_crew = "sentinel_project.main:run"
+train = "sentinel_project.main:train"
+replay = "sentinel_project.main:replay"
+test = "sentinel_project.main:test"
+run_with_trigger = "sentinel_project.main:run_with_trigger"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+
+
+dependencies = [
+    "crewai[tools]>=1.15.1,<2.0.0",
+    "langchain",
+    "langchain-community",
+    "langchain-openai",
+    "langchain-chroma",
+    "langchain-huggingface",
+    "chromadb",
+    "sentence-transformers",
+    "pypdf",
+    "tiktoken"
+]

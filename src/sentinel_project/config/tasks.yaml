@@ -1,0 +1,96 @@
+monitor_task:
+  description: >
+   The administrator reported the following issue:
+
+    {user_query}
+
+    Continuously monitor infrastructure telemetry, system logs,
+    and operational metrics to identify anomalies, failures,
+    performance degradation, or unusual behavior.
+
+    Analyze available telemetry and summarize any detected issues.
+
+  expected_output: >
+    A monitoring report containing:
+
+      - detected anomalies
+      - affected servers
+      - severity
+      - confidence score
+      - recommended next step
+
+  agent: monitor_agent
+
+
+
+diagnosis_task:
+  description: >
+    Based on the monitoring report and the original administrator request:
+
+    {user_query}
+    Analyze the monitoring report and determine the root cause
+    using the internal knowledge base and previous incidents.
+
+    Explain why the issue occurred and provide supporting evidence.
+
+  expected_output: >
+    A detailed root cause analysis including:
+
+      - probable cause
+      - confidence level
+      - supporting evidence
+      - affected services
+
+  agent: diagnostician_agent
+
+
+
+remediation_task:
+  description: >
+    Based on the diagnosis for:
+
+    {user_query}
+
+    Recommend safe remediation actions.
+    Recommend safe remediation actions for the diagnosed issue.
+
+    Before recommending any command,
+    verify that the action complies with safety policies.
+
+    If the action is considered high risk,
+    explain why it cannot be executed.
+
+  expected_output: >
+    A remediation report containing:
+
+      - recommended action
+      - blocked commands (if any)
+      - verification plan
+      - recovery status
+
+  agent: remediation_agent
+
+
+
+database_query_task:
+  description: >
+    Administrator request:
+
+    {user_query}
+
+    Convert administrator questions into SQL queries,
+    execute them against the telemetry database,
+    and explain the results in plain English.
+
+    If the question is outside the database schema,
+    respond gracefully instead of generating invalid SQL.
+
+  expected_output: >
+    A response containing:
+
+      - generated SQL
+      - query results
+      - explanation
+      - limitations (if applicable)
+
+  agent: data_intelligence_agent
